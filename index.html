@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Aredown</title>
+<meta name="claude:search" content="Portafolio de páginas web de Aredown en forma de exposición 3D: una sala con mesas, lámparas y maquetas a escala, una por página. Se recorre con arrastre, flechas, teclado o dedo; cada maqueta abre una ficha con capturas. También tiene vista de lista.">
+<meta name="description" content="Páginas web de Aredown, cada una como una maqueta a escala.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f2a2e">
+<link rel="preload" href="css/familjen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="cargando">
+<a class="salta" href="#lista" id="salta">Ver lista de páginas</a>
+<main id="sala" aria-label="Sala de exposición">
+  <canvas id="lienzo" tabindex="0" aria-label="Sala con maquetas. Usa las flechas para cambiar de pieza y Enter para abrir su ficha."></canvas>
+</main>
+<header>
+  <h1 id="nombre">Aredown</h1>
+  <nav aria-label="Principal">
+    <button type="button" id="b-lista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h3M4 12h3M4 18h3M10 6h10M10 12h10M10 18h10"/></svg><span>Ver lista</span></button>
+    <button type="button" id="b-contacto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg><span>Contacto</span></button>
+  </nav>
+</header>
+<p id="carga" role="status"><span>Montando la sala</span><i><b></b></i></p>
+<section id="pie" aria-live="polite">
+  <div class="rotulo"><p id="cual"></p><h2 id="titulo"></h2><p id="linea"></p></div>
+  <button type="button" id="abrir" class="fuerte"></button>
+  <div class="flechas">
+    <button type="button" id="antes" aria-label="Maqueta anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" id="despues" aria-label="Maqueta siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</section>
+<aside id="ficha" hidden aria-labelledby="f-titulo"></aside>
+<section id="lista" hidden aria-labelledby="l-titulo"></section>
+<dialog id="contacto" aria-labelledby="c-titulo"></dialog>
+<noscript><p class="aviso">Esta página necesita JavaScript para mostrar la sala.</p></noscript>
+<script type="module" src="js/principal.js"></script>
+</body>
+</html>
