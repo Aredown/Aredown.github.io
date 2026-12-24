@@ -47,6 +47,7 @@ function llena(p) {
         el('figcaption', {}, 'Capturas de la página en computadora y teléfono.')) : null,
       parrafo('Para quién', p.paraQuien),
       el('section', {}, el('h3', {}, 'Qué tiene de especial'), p.especial?.length ? el('ul', {}, ...p.especial.map((t) => el('li', {}, t))) : el('p', {}, nada)),
+      p.creditos ? el('section', {}, el('h3', {}, 'De quién es'), el('ul', {}, ...p.creditos.map((c) => el('li', {}, `${c.que}: `, c.link ? el('a', { href: c.link, target: '_blank', rel: 'noopener' }, c.de) : c.de || nada)))) : null,
       visitar(p)));
   f.scrollTop = 0;
 }
@@ -67,7 +68,7 @@ function muestraLista() {
     el('div', { clase: 'arriba' }, el('h2', { id: 'l-titulo', tabindex: '-1' }, sala ? 'Todas las páginas' : datos.nombre), el('button', { type: 'button', clase: 'suave', clic: contacto }, 'Contacto'), sala ? el('button', { type: 'button', clase: 'cierra', 'aria-label': 'Volver a la sala', clic: quitaLista }, svg(icono.x)) : null),
     el('ol', {}, ...datos.piezas.map((p, i) => el('li', {},
       foto(p), el('div', {}, el('h3', {}, p.titulo), el('p', {}, p.linea || nada), el('p', { clase: 'estado ' + p.estado }, ESTADO[p.estado] || '')),
-      el('div', { clase: 'acciones' }, tieneFicha(p) ? el('button', { type: 'button', clase: 'suave', clic: () => abre(i) }, 'Ver ficha') : null, visitar(p))))));
+      el('div', { clase: 'acciones' }, tieneFicha(p) ? el('button', { type: 'button', clase: 'suave', clic: () => abre(i) }, 'Ver ficha') : null, visitar(p))))), aviso());
   l.hidden = false; l.scrollTop = 0; $('l-titulo').focus({ preventScroll: true });
 }
 const foto = (p) => { const i = el('img', { clase: 'foto', src: `img/maquetas/${p.estado === 'montaje' ? 'caja' : p.id}.webp`, alt: `Maqueta de ${p.titulo}`, loading: 'lazy', width: 800, height: 600 }); i.onerror = () => { i.onerror = null; i.src = 'img/maquetas/caja.webp'; }; return i; };
@@ -76,12 +77,13 @@ function cierraSinFoco() { if (abierta >= 0) { abierta = -1; $('ficha').hidden =
 
 /* ---------- contacto ---------- */
 const precios = (e) => (typeof e === 'string' && e ? [e] : e?.precios?.length ? [el('ul', { clase: 'precios' }, ...e.precios.map((q) => el('li', {}, el('b', {}, q.que), el('b', {}, `desde ${q.desde}`), el('span', {}, q.incluye || '')))), e.nota ? el('p', {}, e.nota) : ''] : [nada]);
+const aviso = () => (datos.aviso ? el('section', { clase: 'legal' }, el('h3', {}, 'Aviso y derechos'), ...datos.aviso.textos.map((t) => el('p', {}, t)), el('p', {}, datos.aviso.quitar.texto), el('a', { clase: 'suave', href: datos.aviso.quitar.link, target: '_blank', rel: 'noopener' }, datos.aviso.quitar.boton)) : '');
 function contacto() {
   const d = $('contacto'), fila = (t, ...v) => el('div', {}, el('dt', {}, t), el('dd', {}, ...v));
   d.replaceChildren(el('div', { clase: 'cabeza' }, el('h2', { id: 'c-titulo' }, datos.nombre), el('button', { type: 'button', clase: 'cierra', 'aria-label': 'Cerrar contacto', clic: () => d.close() }, svg(icono.x))),
     el('dl', {}, fila('Qué hago', datos.queHago || nada),
       fila('Contacto', ...(datos.contacto.length ? datos.contacto.map((c) => (c.link ? el('a', { href: c.link, target: '_blank', rel: 'noopener' }, `${c.tipo}: ${c.texto}`) : `${c.tipo}: ${c.texto} `)) : [nada])),
-      fila('Encargos y precios', ...precios(datos.encargos))));
+      fila('Encargos y precios', ...precios(datos.encargos))), aviso());
   d.showModal();
 }
 $('contacto').addEventListener('click', (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });

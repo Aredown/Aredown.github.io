@@ -31,6 +31,13 @@ Pégalo antes de la pieza `proximamente`:
 
 Lo que dejes vacío (`''`) aparece como "Por definir".
 
+### Si la página tiene personajes o dibujos de otra persona
+Pide permiso por escrito a quien es dueño **y** a quien lo dibujó. Luego agrega:
+
+```js
+creditos: [{ que: 'Ilustración', de: 'Nombre', link: 'https://…' }],
+```
+
 ## 3. Pon la foto para la lista
 Guarda una imagen de la maqueta (800 × 600) en `img/maquetas/mi-pagina.webp`. Se usa en "Ver lista" y en equipos sin 3D.
 Si no la pones, sale la foto de una caja cerrada.

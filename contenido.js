@@ -10,6 +10,7 @@
 //  maqueta:  nombre del archivo en la carpeta /maquetas
 //  mueble:   'mesa' o 'pedestal'
 //  color:    solo para la maqueta 'generica' (ejemplo: '#2f7f8f')
+//  creditos: de quién son el personaje y los dibujos (si no son tuyos)
 //  Para agregar una página nueva, lee GUIA.md
 // ─────────────────────────────────────────────────────────────
 export default {
@@ -25,6 +26,17 @@ export default {
       { que: 'Página con 3D o app', incluye: 'Una sala, una galería o una herramienta que se usa en el navegador.', desde: '$9,000 MXN' },
     ],
     nota: 'Son precios aproximados y se pueden negociar. Cuéntame qué necesitas y lo vemos juntos.',
+  },
+
+  // Aviso que sale en Contacto y al final de la lista.
+  aviso: {
+    textos: [
+      'Los personajes, nombres, logotipos y dibujos que salen en las capturas son de sus dueños y de quienes los ilustraron. No son míos y no los vendo.',
+      'Este portafolio solo muestra mi trabajo como creador de páginas. No es un sitio oficial de esas personas ni de esas marcas.',
+      'Los precios son orientativos. Cada encargo se acuerda por escrito antes de empezar.',
+      'Esta página no usa cookies ni pide datos. Está alojada en GitHub, que puede registrar visitas.',
+    ],
+    quitar: { texto: '¿Algo es tuyo y quieres que lo cambie o lo quite? Avísame y lo hago.', boton: 'Pedir un cambio', link: 'https://github.com/Aredown/Aredown.github.io/issues/new' },
   },
 
   piezas: [
@@ -79,6 +91,7 @@ export default {
         'La galería 3D tiene varias salas y un río de pintura verde.',
         'Servicios, portafolio, fila y términos en un solo lugar.',
       ],
+      creditos: [{ que: 'Personaje y dibujos', de: 'Lydrak', link: 'https://ko-fi.com/lydrak' }],
       capturas: { pc: 'img/capturas/lydrak-pc.webp', tel: 'img/capturas/lydrak-tel.webp' },
     },
     {
@@ -95,6 +108,7 @@ export default {
         'Está en japonés y en inglés.',
         'Junta directos, videos, reglas y enlaces.',
       ],
+      creditos: [{ que: 'Personaje', de: '寝琴れな (Nekoto Rena)' }, { que: 'Ilustración', de: 'なむ (@X___Xww)', link: 'https://x.com/X___Xww' }],
       capturas: { pc: 'img/capturas/rena-pc.webp', tel: 'img/capturas/rena-tel.webp' },
     },
     {
@@ -111,6 +125,7 @@ export default {
         'El horario se muestra en hora de Japón y en la tuya.',
         'Junta directos, clips, canciones y reglas.',
       ],
+      creditos: [{ que: 'Personaje', de: '天堕みるあ (Amaochi Mirua)' }, { que: 'Ilustración', de: '' }],
       capturas: { pc: 'img/capturas/mirua-pc.webp', tel: 'img/capturas/mirua-tel.webp' },
     },
     {
